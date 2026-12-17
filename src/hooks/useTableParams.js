@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+
+import { useState, useEffect, useCallback } from "react";
 
 function readParams() {
   const params = new URLSearchParams(window.location.search);
@@ -30,14 +31,14 @@ export function useTableParams() {
     };
   }, []);
 
-  function update(changes) {
-    setParams((current) => {
+  const update = useCallback(
+    (changes) => {
       const isPageChange = Object.keys(changes).every(
         (key) => key === "page"
       );
 
       const next = {
-        ...current,
+        ...params,
         ...changes,
         ...(isPageChange ? {} : { page: 1 }),
       };
@@ -45,8 +46,9 @@ export function useTableParams() {
       const searchParams = new URLSearchParams();
 
       if (next.page !== 1) searchParams.set("page", next.page);
-      if (next.pageSize !== 10)
+      if (next.pageSize !== 10) {
         searchParams.set("pageSize", next.pageSize);
+      }
       if (next.sortBy) searchParams.set("sortBy", next.sortBy);
       if (next.order !== "asc") searchParams.set("order", next.order);
       if (next.q) searchParams.set("q", next.q);
@@ -58,10 +60,10 @@ export function useTableParams() {
         : window.location.pathname;
 
       window.history.pushState(null, "", newUrl);
-
-      return next;
-    });
-  }
+      setParams(next);
+    },
+    [params]
+  );
 
   return { params, update };
 }

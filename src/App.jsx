@@ -52,8 +52,6 @@ function App() {
     <main className="min-h-screen bg-[#f7f8f4] px-3 py-8 text-slate-800 sm:px-6 sm:py-10">
       <div className="mx-auto max-w-7xl">
         <header className="mb-8 border-b border-[#e2e8df] pb-6">
-          
-
           <h1 className="text-3xl font-bold tracking-tight text-[#183d2b] sm:text-4xl">
             Abanyamuryango
           </h1>
@@ -64,6 +62,7 @@ function App() {
         </header>
 
         <TableToolbar
+          key={params.q}
           params={params}
           update={update}
           total={data?.total || 0}

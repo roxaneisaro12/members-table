@@ -10,11 +10,7 @@ function TableToolbar({ params, update, total }) {
     if (debouncedSearch !== params.q) {
       update({ q: debouncedSearch, gender: "" });
     }
-  }, [debouncedSearch]);
-
-  useEffect(() => {
-    setSearch(params.q);
-  }, [params.q]);
+  }, [debouncedSearch, params.q, update]);
 
   function handleGenderChange(event) {
     const gender = event.target.value;
@@ -31,8 +27,11 @@ function TableToolbar({ params, update, total }) {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row">
           <div className="relative min-w-0 flex-1">
-            <span className="pointer-events-none absolute left-4 top-3.5 text-[#78917e]">
-              ⌕
+            <span
+              className="pointer-events-none absolute left-4 top-3.5 text-sm text-[#78917e]"
+              aria-hidden="true"
+            >
+              Search
             </span>
 
             <input
@@ -41,17 +40,17 @@ function TableToolbar({ params, update, total }) {
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search members..."
               aria-label="Search members"
-              className="w-full rounded-xl border border-[#dce5da] bg-[#fafbf9] py-3 pl-11 pr-10 text-sm outline-none transition focus:border-[#47745b] focus:bg-white focus:ring-2 focus:ring-[#47745b]/10"
+              className="w-full rounded-xl border border-[#dce5da] bg-[#fafbf9] py-3 pl-16 pr-10 text-sm outline-none transition focus:border-[#47745b] focus:bg-white focus:ring-2 focus:ring-[#47745b]/10"
             />
 
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="absolute right-3 top-3 text-slate-400 transition hover:text-red-500"
+                className="absolute right-3 top-3 text-lg text-slate-400 transition hover:text-red-500"
                 aria-label="Clear search"
               >
-                ✕
+                ×
               </button>
             )}
           </div>
@@ -88,7 +87,6 @@ function TableToolbar({ params, update, total }) {
 
       <div className="mt-5 flex flex-col gap-2 border-t border-[#edf0eb] pt-4 text-sm sm:flex-row sm:items-center sm:justify-between">
         <p className="text-slate-500">
-          Showing{" "}
           <span className="font-semibold text-[#315d40]">{total}</span>{" "}
           members found
           {params.q && ` for "${params.q}"`}
